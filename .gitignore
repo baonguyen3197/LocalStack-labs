@@ -1,0 +1,21 @@
+# Add ignored files and directories here
+.vscode/
+.venv/
+serverless-app/.venv/
+volume/
+__pycache__/
+*.pyc
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform/
+.terraform.lock.hcl
+node_modules/
+function.zip
+serverless-app/src/function.zip
+.idea/
+.env
+.DS_Store
+Thumbs.db
+*.pem
+*.key
