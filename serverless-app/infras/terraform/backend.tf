@@ -1,10 +1,11 @@
 provider "aws" {
-  access_key                  = "test"
-  secret_key                  = "test"
-  region                      = "us-east-1"
-  s3_use_path_style           = true
+  access_key = "test"
+  secret_key = "test"
+  region     = "us-east-1"
+
   skip_credentials_validation = true
   skip_metadata_api_check     = true
+  skip_requesting_account_id  = true
 
   endpoints {
     apigateway     = "http://localhost:4566"
@@ -30,5 +31,19 @@ provider "aws" {
     ssm            = "http://localhost:4566"
     stepfunctions  = "http://localhost:4566"
     sts            = "http://localhost:4566"
+  }
+}
+
+terraform {
+  backend "s3" {
+    bucket = "tfstate-bucket"
+    key    = "serverless-app/terraform.tfstate"
+    region = "us-east-1"
+
+    endpoint                    = "http://s3.localhost.localstack.cloud:4566"
+    skip_credentials_validation = true
+    skip_metadata_api_check     = true
+    skip_region_validation      = true
+    force_path_style            = true
   }
 }
