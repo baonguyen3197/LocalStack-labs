@@ -1,3 +1,9 @@
-resource "aws_s3_bucket" "test-bucket" {
-  bucket = "my-bucket"
+resource "aws_s3_bucket" "this" {
+  bucket = var.bucket_name
+
+  tags = {
+    Name        = var.bucket_name
+    Environment = var.environment
+    ManagedBy   = "Terraform"
+  }
 }
