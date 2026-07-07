@@ -6,6 +6,10 @@ awslocal lambda create-function \
     --handler index.handler \
     --role arn:aws:iam::000000000000:role/lambda-role
 
+# Delete the Lambda function
+awslocal lambda delete-function \
+  --function-name localstack-lambda-url-example
+  
 # Verify the Lambda function creation
 awslocal lambda list-functions
 
@@ -13,6 +17,10 @@ awslocal lambda list-functions
 awslocal lambda create-function-url-config \
     --function-name localstack-lambda-url-example \
     --auth-type NONE
+
+# Delete the Lambda function URL
+awslocal lambda delete-function-url-config \
+  --function-name localstack-lambda-url-example
 
 # Test the Lambda function URL
 curl -X POST \
