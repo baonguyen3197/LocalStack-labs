@@ -19,3 +19,5 @@ serverless-app/src/function.zip
 Thumbs.db
 *.pem
 *.key
+tmp/
+dist/
